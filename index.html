@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Disk Scheduling Simulator</title>
+
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="dashboard-header">
+  <div class="logo-container">
+    <div class="logo-icon">💽</div>
+    <h1>Disk Scheduling Simulator</h1>
+  </div>
+
+  <div class="controls">
+    <select id="algorithm">
+      <option value="FCFS">FCFS</option>
+      <option value="SSTF">SSTF</option>
+      <option value="SCAN">SCAN</option>
+      <option value="CSCAN">C-SCAN</option>
+    </select>
+    <button id="run-btn" class="btn">Run</button>
+  </div>
+</header>
+
+<main class="dashboard-main">
+
+  <section class="input-section">
+    <h2>📥 Disk Requests</h2>
+    <input type="text" id="requests" placeholder="Example: 98,183,37,122,14,124,65,67">
+    <input type="number" id="head" placeholder="Initial Head Position">
+  </section>
+
+  <section class="metrics-grid">
+    <div class="metric-card">
+      <span id="total-seek">0</span>
+      <p>Total Seek Time</p>
+    </div>
+    <div class="metric-card">
+      <span id="avg-seek">0</span>
+      <p>Average Seek Time</p>
+    </div>
+  </section>
+
+  <section class="chart-section">
+    <canvas id="diskChart"></canvas>
+  </section>
+
+  <section class="issues-section">
+    <h2>📊 Seek Sequence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Track</th>
+          <th>Seek</th>
+        </tr>
+      </thead>
+      <tbody id="result-table"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
